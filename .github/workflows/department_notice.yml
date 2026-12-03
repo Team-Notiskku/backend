@@ -3,7 +3,16 @@ name: Update Department Notices
 on:
   schedule:
     - cron: "0 10 * * *"    # 매일 한국시간 19:00 (UTC 10:00) 실행
-  workflow_dispatch: 
+  workflow_dispatch:
+    inputs:
+      skip_push:
+        description: '푸시 알림 건너뛰기 (밀린 공지 일괄 업데이트 시 true)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 jobs:
   update:
@@ -45,6 +54,7 @@ jobs:
       - name: Firebase 인증키 설정 및 실행
         env:
           GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_CREDENTIALS }}
+          SKIP_PUSH: ${{ github.event.inputs.skip_push || 'false' }}
         run: |
           echo "$GOOGLE_APPLICATION_CREDENTIALS_JSON" | base64 --decode > firebase-key.json
           export GOOGLE_APPLICATION_CREDENTIALS=firebase-key.json
