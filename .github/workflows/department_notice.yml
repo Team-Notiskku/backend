@@ -16,7 +16,7 @@ on:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: GitHub 레포지토리 체크아웃
