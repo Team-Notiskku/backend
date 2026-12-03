@@ -53,9 +53,6 @@ def clean_notice_fields(department, major, title, date, views):
         date = date[14:]
         views = views[6:]
 
-def send_notice(topic, title):
-    push_type = topic[0:2]
-
 def save_notice(hash, notice_data, skip_push=False):
     doc_ref = db.collection("notices").document(hash)
     doc = doc_ref.get()
@@ -131,7 +128,6 @@ def get_notice(type, department, major, max_pages, skip_push=False):
                             "views": views,
                             "url": link,
                             "isPinned": True,
-                            "updated_at": firestore.SERVER_TIMESTAMP,
                         }
                         save_notice(hash, notice_data, skip_push=skip_push)
                     except Exception as e:
@@ -165,7 +161,6 @@ def get_notice(type, department, major, max_pages, skip_push=False):
                         "views": views,
                         "url": link,
                         "isPinned": False,
-                        "updated_at": firestore.SERVER_TIMESTAMP,
                     }
                     save_notice(hash, notice_data, skip_push=skip_push)
                     notice_count += 1
