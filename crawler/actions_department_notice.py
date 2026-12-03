@@ -9,5 +9,8 @@ for department in DEPT_URLS.keys():
     if department == "의과대학":
         print("의과대학은 NET 이슈로 생략합니다")
         continue
-    get_notice("단과대", department, None, 2, skip_push=skip_push)
-    print(department, "크롤링 완료")
+    try:
+        get_notice("단과대", department, None, 2, skip_push=skip_push)
+        print(department, "크롤링 완료")
+    except Exception as e:
+        print(f"[ERROR] {department} 크롤링 실패: {e}")
