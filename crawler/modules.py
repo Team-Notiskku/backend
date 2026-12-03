@@ -56,14 +56,14 @@ def clean_notice_fields(department, major, title, date, views):
 def send_notice(topic, title):
     push_type = topic[0:2]
 
-def save_notice(hash, notice_data):
+def save_notice(hash, notice_data, skip_push=False):
     doc_ref = db.collection("notices").document(hash)
     doc = doc_ref.get()
 
     # 최초 생성 시에만 created_at 추가
     if not doc.exists:
         notice_data["created_at"] = firestore.SERVER_TIMESTAMP
-        notice_data["push_sent"] = False
+        notice_data["push_sent"] = True if skip_push else False
         notice_data["push_sent_at"] = None
 
     # updated_at은 항상 갱신
@@ -71,7 +71,7 @@ def save_notice(hash, notice_data):
 
     doc_ref.set(notice_data, merge=True)
 
-def get_notice(type, department, major, max_pages):
+def get_notice(type, department, major, max_pages, skip_push=False):
     base_url = get_base_url(type, department, major)
     xpaths = get_xpath(type, department, major)
 
@@ -133,7 +133,7 @@ def get_notice(type, department, major, max_pages):
                             "isPinned": True,
                             "updated_at": firestore.SERVER_TIMESTAMP,
                         }
-                        save_notice(hash, notice_data)
+                        save_notice(hash, notice_data, skip_push=skip_push)
                     except Exception as e:
                         print(f"[{type} - {department} - {major}] 고정공지 {i}번 에러: {e}")
 
@@ -167,7 +167,7 @@ def get_notice(type, department, major, max_pages):
                         "isPinned": False,
                         "updated_at": firestore.SERVER_TIMESTAMP,
                     }
-                    save_notice(hash, notice_data)
+                    save_notice(hash, notice_data, skip_push=skip_push)
                     notice_count += 1
                     i += 1
 
