@@ -15,7 +15,7 @@ google-cloud-storage==3.1.0
 google-crc32c==1.7.1
 google-resumable-media==2.7.2
 googleapis-common-protos==1.69.2
-greenlet==3.1.1
+lxml==5.4.0
 grpcio==1.72.0rc1
 grpcio-status==1.71.0
 httplib2==0.22.0
@@ -23,14 +23,12 @@ idna==3.10
 iniconfig==2.1.0
 msgpack==1.1.0
 packaging==24.2
-playwright==1.51.0
 pluggy==1.5.0
 proto-plus==1.26.1
 protobuf==5.29.4
 pyasn1==0.6.1
 pyasn1_modules==0.4.2
 pycparser==2.22
-pyee==12.1.1
 PyJWT==2.10.1
 pyparsing==3.2.3
 pytest==8.3.5
